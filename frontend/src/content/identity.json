@@ -58,7 +58,7 @@
   "project": {
     "slug": "india-nsqf",
     "name": "India National Qualifications Register (NSQF) API",
-    "repo": "",
+    "repo": "https://github.com/shrinivas-sn/india-nsqf-api",
     "portal": "",
     "sourceName": "National Council for Vocational Education and Training (NCVET) — National Qualifications Register",
     "sourceUrl": "https://nqr.gov.in/qualifications-search",
