@@ -43,6 +43,8 @@ function parseQualificationRow(cols) {
     return v === "" || v === "N.A." ? null : v;
   };
   const code = get("C");
+  const maxHours = parseHoursNumber(get("G"));
+  const minHours = parseHoursNumber(get("H"));
   return {
     serial_no: cols && cols.A ? Number(cols.A) || null : null,
     slug: code ? slugifyCode(code) : null,
@@ -51,8 +53,10 @@ function parseQualificationRow(cols) {
     description: get("D"),
     sector: get("E"),
     level: get("F"),
-    max_notional_hours: parseHoursNumber(get("G")),
-    min_notional_hours: parseHoursNumber(get("H")),
+    max_notional_hours: maxHours,
+    min_notional_hours: minHours,
+    // NQR publishes a few rows with the minimum above the maximum; kept as published and flagged.
+    notional_hours_conflict: maxHours !== null && minHours !== null && minHours > maxHours,
     version: get("I"),
     originally_approved: get("J"),
     valid_till: get("K"),

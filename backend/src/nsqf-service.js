@@ -79,7 +79,14 @@ function parseNqrDateMs(raw) {
   return Date.UTC(Number(m[3]), mon, Number(m[1]), 23, 59, 59, 999);
 }
 
-function normalizeLevel(raw, validLevels) {
+/** CONVENTIONS: an unknown enum-like value is a 404 that lists the valid values. */
+function unknownValue(name, value, valid) {
+  return new ApiError(404, `UNKNOWN_${name.toUpperCase()}`, `Unknown ${name} '${String(value).slice(0, 64)}'. Valid values: ${valid.join(', ')}.`, {
+    valid_values: valid,
+  });
+}
+
+function normalizeLevel(raw, validLevels, levelNames) {
   if (raw === undefined || raw === '') return undefined;
   if (typeof raw !== 'string') {
     throw new ApiError(400, 'INVALID_PARAM', "'level' must be a string such as '3' or 'Level 3'.");
@@ -88,11 +95,11 @@ function normalizeLevel(raw, validLevels) {
   if (!trimmed) return undefined;
   const m = trimmed.match(/^(?:level\s+)?(\d+(?:\.5)?)$/i);
   if (!m) {
-    throw new ApiError(400, 'INVALID_PARAM', `Invalid NSQF level '${trimmed.slice(0, 32)}'.`);
+    throw unknownValue('level', trimmed, levelNames);
   }
   const canonical = `level ${m[1]}`;
   if (!validLevels.has(canonical)) {
-    throw new ApiError(400, 'INVALID_PARAM', `Unsupported NSQF level '${trimmed.slice(0, 32)}'.`);
+    throw unknownValue('level', trimmed, levelNames);
   }
   return canonical;
 }
@@ -105,7 +112,7 @@ function parseStatus(raw) {
   const v = raw.trim().toLowerCase();
   if (!v) return undefined;
   if (!['active', 'expired', 'all'].includes(v)) {
-    throw new ApiError(400, 'INVALID_PARAM', `'status' must be one of: active, expired, all.`);
+    throw unknownValue('status', v, ['active', 'expired', 'all']);
   }
   return v;
 }
@@ -145,7 +152,7 @@ function normFold(text) {
     rejectBracketedKeys(query);
     const q = cleanStringParam(query.q, 'q');
     const sector = cleanStringParam(query.sector, 'sector');
-    const level = normalizeLevel(query.level, validLevels);
+    const level = normalizeLevel(query.level, validLevels, levels.map((l) => l.level));
     const awardingBody = cleanStringParam(query.awarding_body, 'awarding_body');
     const status = parseStatus(query.status);
     const limit = parseIntRange(query.limit, 'limit', 20, 1, 100);
@@ -153,6 +160,8 @@ function normFold(text) {
 
     const qLow = q ? normFold(q) : null;
     const sLow = sector ? normFold(sector) : null;
+    const sectorNames = sectors.map((s) => s.sector);
+    if (sLow && !sectorNames.some((s) => normFold(s).includes(sLow))) throw unknownValue('sector', sector, sectorNames);
     const bLow = awardingBody ? normFold(awardingBody) : null;
     const refNow = nowMs();
 

@@ -1,8 +1,9 @@
+import { COUNTS } from '../generated/counts.js';
 export const DEFAULT_SITE_URL = 'https://india-nsqf-api.vercel.app';
 
 export const SITE_NAME = 'India NSQF API';
 export const SITE_SHORT = 'NSQF API';
-export const SITE_TAGLINE = '2,814 NCVET Qualifications, Sectors & NSQF Levels';
+export const SITE_TAGLINE = `${COUNTS.qualifications} NCVET Qualifications, Sectors & NSQF Levels`;
 export const DISPLAY_UPDATED = '6 December 2026';
 
 export const ATTRIBUTION =

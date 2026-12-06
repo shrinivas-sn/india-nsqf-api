@@ -119,6 +119,14 @@ function buildDatasets(rawColRows, fetchedAt = new Date().toISOString()) {
   };
 }
 
+/** True when every data file already holds this content, so a refresh with no news leaves no commit. */
+function isUnchanged(outDir, files) {
+  return Object.entries(files).every(([name, text]) => {
+    const p = path.join(outDir, name);
+    return fs.existsSync(p) && fs.readFileSync(p, "utf8").replaceAll("\r\n", "\n") === text;
+  });
+}
+
 async function run({ outDir = DATA_DIR } = {}) {
   const xlsxBuf = await fetchSummaryXlsx();
   const sheetRows = parseXlsxRows(xlsxBuf).filter((r) => r.rowNum >= 4 && r.cols.C).map((r) => r.cols);
@@ -131,9 +139,15 @@ async function run({ outDir = DATA_DIR } = {}) {
   }
 
   fs.mkdirSync(outDir, { recursive: true });
-  fs.writeFileSync(path.join(outDir, "qualifications.json"), `${JSON.stringify(next.qualifications)}\n`);
-  fs.writeFileSync(path.join(outDir, "sectors.json"), `${JSON.stringify(next.sectors, null, 2)}\n`);
-  fs.writeFileSync(path.join(outDir, "levels.json"), `${JSON.stringify(next.levels, null, 2)}\n`);
+  const files = {
+    "qualifications.json": `${JSON.stringify(next.qualifications)}\n`,
+    "sectors.json": `${JSON.stringify(next.sectors, null, 2)}\n`,
+    "levels.json": `${JSON.stringify(next.levels, null, 2)}\n`,
+  };
+  if (fs.existsSync(metaPath) && isUnchanged(outDir, files)) {
+    next.meta.fetched_at = JSON.parse(fs.readFileSync(metaPath, "utf8")).fetched_at;
+  }
+  for (const [name, text] of Object.entries(files)) fs.writeFileSync(path.join(outDir, name), text);
   fs.writeFileSync(metaPath, `${JSON.stringify(next.meta, null, 2)}\n`);
   console.log(`qualifications=${next.qualifications.length} sectors=${next.sectors.length}`);
   return next;
@@ -146,4 +160,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { run, buildDatasets, assertCountWithinDropLimit };
+module.exports = { run, isUnchanged, buildDatasets, assertCountWithinDropLimit };

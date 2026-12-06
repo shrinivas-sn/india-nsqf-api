@@ -1,6 +1,6 @@
 # India National Qualifications Register (NSQF) API
 
-Keyless JSON REST API serving 2,814 NCVET National Skills Qualifications Framework (NSQF) records, 45 industry sectors, and 12 NSQF levels exported from India's National Qualifications Register (`nqr.gov.in`).
+Keyless JSON REST API serving NCVET National Skills Qualifications Framework (NSQF) records, industry sectors, and NSQF levels exported from India's National Qualifications Register (`nqr.gov.in`).
 
 ## Endpoints
 
@@ -8,8 +8,8 @@ Keyless JSON REST API serving 2,814 NCVET National Skills Qualifications Framewo
 - `GET /v1/qualifications` — filter qualifications (`q`, `sector`, `level`, `awarding_body`, `status` `active|expired|all`, `limit` default `20` max `100`, `offset`)
 - `GET /v1/qualifications/by-code` — exact lookup by qualification code query param (for example `2020/HYC/HSSCI/3770`)
 - `GET /v1/qualifications/:slug` — single qualification lookup by normalized slug (for example `2020-hyc-hssci-3770`)
-- `GET /v1/sectors` — 45 NCVET sector buckets with counts
-- `GET /v1/levels` — 12 NSQF levels with qualification counts
+- `GET /v1/sectors` — NCVET sector buckets with counts
+- `GET /v1/levels` — NSQF levels with qualification counts
 - `GET /v1/meta` — upstream source, attribution, and record totals
 
 ## Attribution

@@ -1,5 +1,6 @@
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { COUNTS } from '../src/generated/counts.js';
 import { API_ENDPOINTS } from '../src/content/apiReference.js';
 import { ATTRIBUTION, SITE_NAME } from '../src/content/site.js';
 
@@ -7,7 +8,7 @@ export function buildLlmsTxt(siteUrl) {
   const lines = [
     `# ${SITE_NAME}`,
     '',
-    `> Keyless JSON REST API indexing 2,814 NCVET NSQF qualifications across 45 sectors and 12 levels.`,
+    `> Keyless JSON REST API indexing ${COUNTS.qualifications} NCVET NSQF qualifications across ${COUNTS.sectors} sectors and ${COUNTS.levels} levels.`,
     '',
     `Base URL: ${siteUrl}`,
     `Attribution: ${ATTRIBUTION}`,
@@ -60,7 +61,11 @@ export function buildOpenApiSpec(siteUrl) {
             },
           },
           ...(hasParams ? { 400: { description: 'Validation error (`INVALID_PARAM`)' } } : {}),
-          ...(hasLookup ? { 404: { description: 'Qualification not found (`NOT_FOUND`)' } } : {}),
+          ...(hasLookup
+            ? { 404: { description: 'Qualification not found (`NOT_FOUND`)' } }
+            : hasParams
+              ? { 404: { description: 'Unknown filter value (`UNKNOWN_*`), with the valid values' } }
+              : {}),
           ...(isV1 ? { 429: { description: 'Rate limit exceeded (`RATE_LIMITED`: 100 req / 15 min / IP)' } } : {}),
         },
       },

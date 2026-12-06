@@ -1,8 +1,9 @@
+import { COUNTS } from '../generated/counts.js';
 export const API_ENDPOINTS = [
   {
     method: 'GET',
     path: '/v1/qualifications',
-    summary: 'Search and filter 2,814 NCVET NSQF qualifications.',
+    summary: `Search and filter ${COUNTS.qualifications} NCVET NSQF qualifications.`,
     query: 'q, sector, level (e.g. 3 or Level 3), awarding_body, status (active|expired|all), limit (default 20, max 100), offset',
     example: '/v1/qualifications?sector=Hydrocarbon&level=3&limit=10',
     parameters: [
@@ -34,7 +35,7 @@ export const API_ENDPOINTS = [
   {
     method: 'GET',
     path: '/v1/sectors',
-    summary: 'List all 45 NCVET sectors with qualification counts.',
+    summary: `List all ${COUNTS.sectors} NCVET sectors with qualification counts.`,
     query: 'None',
     example: '/v1/sectors',
     parameters: [],
@@ -42,7 +43,7 @@ export const API_ENDPOINTS = [
   {
     method: 'GET',
     path: '/v1/levels',
-    summary: 'List all 12 NSQF levels with qualification counts.',
+    summary: `List all ${COUNTS.levels} NSQF levels with qualification counts.`,
     query: 'None',
     example: '/v1/levels',
     parameters: [],

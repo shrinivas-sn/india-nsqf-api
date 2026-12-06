@@ -70,7 +70,7 @@ const html = `<!doctype html>
     <div>
       <span class="tag">KEYLESS REST API · CORS *</span>
       <h1>India NSQF API</h1>
-      <p>2,814 Qualifications · 45 Industry Sectors · 12 NSQF Levels (NQR)</p>
+      <p>2,800+ Qualifications · Industry Sectors · NSQF Levels (NQR)</p>
     </div>
     <div class="footer">
       <span>GET /v1/qualifications · /by-code · /sectors · /levels</span>

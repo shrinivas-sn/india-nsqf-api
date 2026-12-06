@@ -42,6 +42,16 @@ test('known-truth NSQF qualifications: 3770, 3769, and 3612 by code and slug', a
     assert.equal(q3612.status, 200);
     assert.equal(q3612.body.data.code, '2020/HYC/HSSCI/3612');
     assert.equal(q3612.body.data.min_notional_hours, 240);
+
+    // Codes, titles and levels as printed in NCVET's 45th NSQC agenda (ncvet.gov.in).
+    for (const [code, title, level] of [
+      ['QG-3.5-EH-01401-2023-V1-NTTF', 'Assistant Technician Electronics Assembly', 'Level 3.5'],
+      ['QG-04-EH-01402-2023-V1-NTTF', 'Technician Electronics and Instrumentation', 'Level 4'],
+    ]) {
+      const { data } = (await getJson(url, `/v1/qualifications/by-code?code=${code}`)).body;
+      assert.equal(data.title, title);
+      assert.equal(data.level, level);
+    }
   } finally {
     await new Promise((r) => server.close(r));
   }
@@ -94,9 +104,6 @@ test('validation returns 400 on bad level/status/limit/hostile params, 404 on un
     for (const bad of [
       '/v1/qualifications?limit=101',
       '/v1/qualifications?limit=0',
-      '/v1/qualifications?level=invalid',
-      '/v1/qualifications?level=99',
-      '/v1/qualifications?status=archived',
       '/v1/qualifications?sector[a]=b',
       '/v1/qualifications/by-code',
       '/v1/qualifications/%',
@@ -105,6 +112,18 @@ test('validation returns 400 on bad level/status/limit/hostile params, 404 on un
       assert.equal(res.status, 400, bad);
       assert.equal(res.body.success, false);
       assert.equal(res.body.error.code, 'INVALID_PARAM');
+    }
+
+    for (const [path404, code] of [
+      ['/v1/qualifications?level=invalid', 'UNKNOWN_LEVEL'],
+      ['/v1/qualifications?level=99', 'UNKNOWN_LEVEL'],
+      ['/v1/qualifications?status=archived', 'UNKNOWN_STATUS'],
+      ['/v1/qualifications?sector=Astrology', 'UNKNOWN_SECTOR'],
+    ]) {
+      const res = await getJson(url, path404);
+      assert.equal(res.status, 404, path404);
+      assert.equal(res.body.error.code, code);
+      assert.match(res.body.error.message, /Valid values: /);
     }
 
     const notFoundCode = await getJson(url, '/v1/qualifications/by-code?code=NOPE/0000');

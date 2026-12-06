@@ -1,10 +1,11 @@
+import { COUNTS } from '../generated/counts.js';
 import { GUIDES } from './guidesData.js';
 
 export const PAGE_META = {
   home: {
     title: 'India NSQF API | National Qualifications Register',
     description:
-      'Keyless REST API indexing 2,814 NCVET National Skills Qualifications Framework records across 45 sectors.',
+      `Keyless REST API indexing ${COUNTS.qualifications} NCVET National Skills Qualifications Framework records across ${COUNTS.sectors} sectors.`,
   },
   docs: {
     title: 'API Docs | India NSQF API',
