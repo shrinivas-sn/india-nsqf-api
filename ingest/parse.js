@@ -5,6 +5,7 @@ const zlib = require("node:zlib");
 function decodeXmlEntities(s) {
   return String(s || "")
     .replaceAll("&amp;", "&")
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
     .replaceAll("&lt;", "<")
     .replaceAll("&gt;", ">")
     .replaceAll("&quot;", "\"")

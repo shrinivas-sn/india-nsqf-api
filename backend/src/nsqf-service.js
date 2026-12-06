@@ -128,7 +128,7 @@ function normFold(text) {
     const slugLow = normFold(item.slug);
     const codeLow = normFold(item.code);
     bySlug.set(slugLow, item);
-    if (codeLow) byCode.set(codeLow, item);
+    if (codeLow && !byCode.has(codeLow)) byCode.set(codeLow, item);
     return {
       raw: item,
       sectorLow: normFold(item.sector),
@@ -188,7 +188,7 @@ function normFold(text) {
     if (!code) {
       throw new ApiError(400, 'INVALID_PARAM', "'code' query parameter is required.");
     }
-    const hit = byCode.get(code.toLowerCase());
+    const hit = byCode.get(normFold(code));
     if (!hit) {
       throw new ApiError(404, 'NOT_FOUND', `Qualification code '${code.slice(0, 64)}' not found.`);
     }

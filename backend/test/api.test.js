@@ -3,8 +3,12 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const http = require('node:http');
+const fs = require('node:fs');
+const path = require('node:path');
 const { createApp } = require('../src/app');
 const { ATTRIBUTION } = require('../src/nsqf-service');
+
+const readData = (name) => JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'data', name), 'utf8'));
 
 function listen(app) {
   return new Promise((resolve) => {
@@ -51,7 +55,8 @@ test('filtering, sectors, levels, active/expired status, and CORS *', async () =
     const health = await getJson(url, '/health');
     assert.equal(health.status, 200);
     assert.equal(health.headers.get('access-control-allow-origin'), '*');
-    assert.equal(health.body.data.counts.qualifications, 2814);
+    assert.equal(health.body.meta.latest_fetched_at, readData('meta.json').fetched_at);
+    assert.equal(health.body.data.counts.qualifications, readData('qualifications.json').length);
 
     const filtered = await getJson(url, '/v1/qualifications?sector=Hydrocarbon&level=3&status=expired&limit=5');
     assert.equal(filtered.status, 200);
@@ -68,15 +73,15 @@ test('filtering, sectors, levels, active/expired status, and CORS *', async () =
 
     const sectors = await getJson(url, '/v1/sectors');
     assert.equal(sectors.status, 200);
-    assert.equal(sectors.body.data.length, 45);
+    assert.equal(sectors.body.data.length, readData('sectors.json').length);
 
     const levels = await getJson(url, '/v1/levels');
     assert.equal(levels.status, 200);
-    assert.equal(levels.body.data.length, 12);
+    assert.equal(levels.body.data.length, readData('levels.json').length);
 
     const meta = await getJson(url, '/v1/meta');
     assert.equal(meta.status, 200);
-    assert.equal(meta.body.data.counts.sectors, 45);
+    assert.equal(meta.body.data.counts.sectors, readData('sectors.json').length);
   } finally {
     await new Promise((r) => server.close(r));
   }

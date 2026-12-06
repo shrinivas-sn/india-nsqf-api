@@ -83,6 +83,13 @@ function assertCountWithinDropLimit(prevCount, nextCount, label) {
 
 function buildDatasets(rawColRows, fetchedAt = new Date().toISOString()) {
   const qualifications = rawColRows.map(parseQualificationRow).filter((r) => r.code && r.title);
+  // NQR can publish two qualifications under one code; keep each reachable by its own slug.
+  const slugCounts = new Map();
+  for (const q of qualifications) {
+    const n = (slugCounts.get(q.slug) || 0) + 1;
+    slugCounts.set(q.slug, n);
+    if (n > 1) q.slug = `${q.slug}-${n}`;
+  }
   const sectorMap = new Map();
   const levelMap = new Map();
   for (const q of qualifications) {

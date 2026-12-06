@@ -17,6 +17,17 @@ describe("india-nsqf ingest pipeline", () => {
     assert.ok(out.levels.length >= 2);
   });
 
+  it("gives two qualifications that share one code separate slugs", () => {
+    const row = { B: "First", C: "QG-04-ES-00913" };
+    const out = buildDatasets([row, { ...row, B: "Second" }]);
+    assert.deepEqual(out.qualifications.map((q) => q.slug), ["qg-04-es-00913", "qg-04-es-00913-2"]);
+  });
+
+  it("serves no raw HTML entities in committed text", () => {
+    const text = fs.readFileSync(path.join(__dirname, "..", "data", "qualifications.json"), "utf8");
+    assert.doesNotMatch(text, /&#\d+;/);
+  });
+
   it("throws and refuses write on >10% accidental count drop", () => {
     assert.throws(() => assertCountWithinDropLimit(2800, 2400, "qualifications"), /drop/i);
     assert.doesNotThrow(() => assertCountWithinDropLimit(2800, 2600, "qualifications"));
