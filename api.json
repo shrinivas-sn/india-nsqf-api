@@ -1,0 +1,22 @@
+{
+  "manifest_version": 1,
+  "slug": "india-nsqf",
+  "name": "India National Qualifications Register (NSQF) API",
+  "one_liner": "Free, keyless REST API over ~2,813 NCVET National Skills Qualifications Framework (NSQF) qualifications from nqr.gov.in.",
+  "category": "Government",
+  "repo": null,
+  "source": {
+    "name": "National Council for Vocational Education and Training (NCVET) — National Qualifications Register",
+    "url": "https://nqr.gov.in/qualifications-search",
+    "license": "NIC / Government of India Copyright Policy (nqr.gov.in/copyright-policy): free reproduction without specific permission with attribution"
+  },
+  "not_provided": [
+    "Training center directories or learner certificates",
+    "Skill India Digital course enrollment",
+    "Real-time batch schedules"
+  ],
+  "stack": null,
+  "deploy": { "portal_url": null, "api_base_url": null, "health_path": null, "warmup_path": null },
+  "routes": [],
+  "submission": { "terms": [], "targets": [] }
+}
