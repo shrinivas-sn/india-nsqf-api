@@ -1,0 +1,12 @@
+{
+  "summary": "Keyless REST API indexing 2,814 NCVET National Skills Qualifications Framework (NSQF) records across 45 sectors and 12 levels.",
+  "problem": "India's official National Qualifications Register distributes the full directory as a downloadable Excel workbook with no REST search or JSON endpoints.",
+  "whyBuilt": "Training providers, EdTech teams, and workforce analysts needed a zero-auth endpoint resolving QPNOS codes, notional hours, sectors, and NSQF levels.",
+  "howMade": "Ingest parses NQR's official summary workbook using exact OOXML cell coordinates to map theory, practical, OJT hours, sectors, and validity dates.",
+  "audiences": [
+    "Training providers and Sector Skill Councils",
+    "EdTech platforms and curriculum mappers",
+    "Workforce policy researchers and civic developers"
+  ],
+  "updated": "2026-12-06"
+}

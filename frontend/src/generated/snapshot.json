@@ -1,0 +1,583 @@
+{
+  "meta": {
+    "source": "National Council for Vocational Education and Training (NCVET) — National Qualifications Register",
+    "attribution": "Data: National Qualifications Register (NQR), NCVET, Ministry of Skill Development and Entrepreneurship, nqr.gov.in.",
+    "source_url": "https://nqr.gov.in/qualifications-search",
+    "fetched_at": "2026-12-06T04:30:01.870Z",
+    "counts": {
+      "qualifications": 2814,
+      "sectors": 45,
+      "levels": 12
+    }
+  },
+  "sectors": [
+    {
+      "sector": "IT-ITeS",
+      "count": 316
+    },
+    {
+      "sector": "Electronics & HW",
+      "count": 234
+    },
+    {
+      "sector": "Persons with Disability",
+      "count": 231
+    },
+    {
+      "sector": "Agriculture",
+      "count": 185
+    },
+    {
+      "sector": "Handicrafts & Carpets",
+      "count": 139
+    },
+    {
+      "sector": "Media & Entertainment",
+      "count": 125
+    },
+    {
+      "sector": "Automotive",
+      "count": 120
+    },
+    {
+      "sector": "Healthcare",
+      "count": 117
+    },
+    {
+      "sector": "Capital Goods & Manufacturing",
+      "count": 107
+    },
+    {
+      "sector": "Construction",
+      "count": 102
+    },
+    {
+      "sector": "Tourism & Hospitality",
+      "count": 79
+    },
+    {
+      "sector": "Hydrocarbon",
+      "count": 76
+    },
+    {
+      "sector": "Transportation, Logistics & Warehousing",
+      "count": 74
+    },
+    {
+      "sector": "Textile & Handloom",
+      "count": 72
+    },
+    {
+      "sector": "Life Sciences",
+      "count": 67
+    },
+    {
+      "sector": "Environmental Science",
+      "count": 64
+    },
+    {
+      "sector": "Telecom",
+      "count": 64
+    },
+    {
+      "sector": "Beauty & Wellness",
+      "count": 58
+    },
+    {
+      "sector": "Food Industry/Food Processing",
+      "count": 53
+    },
+    {
+      "sector": "Oﬃce Administration & Facility Management",
+      "count": 52
+    },
+    {
+      "sector": "Iron & Steel",
+      "count": 47
+    },
+    {
+      "sector": "Apparel",
+      "count": 43
+    },
+    {
+      "sector": "Sports, Physical Education, Fitness & Leisure",
+      "count": 41
+    },
+    {
+      "sector": "Education, Training & Research",
+      "count": 34
+    },
+    {
+      "sector": "Rubber Industry",
+      "count": 34
+    },
+    {
+      "sector": "Home Management and Caregiving",
+      "count": 31
+    },
+    {
+      "sector": "Mining",
+      "count": 30
+    },
+    {
+      "sector": "Infrastructure",
+      "count": 28
+    },
+    {
+      "sector": "Retail",
+      "count": 28
+    },
+    {
+      "sector": "Wood & Carpentry",
+      "count": 22
+    },
+    {
+      "sector": "Power",
+      "count": 22
+    },
+    {
+      "sector": "Chemicals & Petrochemicals",
+      "count": 20
+    },
+    {
+      "sector": "Aerospace & Aviation",
+      "count": 19
+    },
+    {
+      "sector": "BFSI",
+      "count": 19
+    },
+    {
+      "sector": "Leather",
+      "count": 15
+    },
+    {
+      "sector": "Plumbing",
+      "count": 14
+    },
+    {
+      "sector": "Instrumentation",
+      "count": 9
+    },
+    {
+      "sector": "Water Supply, Sewerage, Waste Management & Remediation activities",
+      "count": 6
+    },
+    {
+      "sector": "Paints & Coatings",
+      "count": 4
+    },
+    {
+      "sector": "Gem & Jewellery",
+      "count": 4
+    },
+    {
+      "sector": "Unspecified",
+      "count": 4
+    },
+    {
+      "sector": "Private Security",
+      "count": 2
+    },
+    {
+      "sector": "Paper & Paper Products",
+      "count": 1
+    },
+    {
+      "sector": "Glass & Ceramics",
+      "count": 1
+    },
+    {
+      "sector": "Management",
+      "count": 1
+    }
+  ],
+  "levels": [
+    {
+      "level": "Level 1",
+      "count": 14
+    },
+    {
+      "level": "Level 2",
+      "count": 180
+    },
+    {
+      "level": "Level 2.5",
+      "count": 117
+    },
+    {
+      "level": "Level 3",
+      "count": 557
+    },
+    {
+      "level": "Level 3.5",
+      "count": 126
+    },
+    {
+      "level": "Level 4",
+      "count": 844
+    },
+    {
+      "level": "Level 4.5",
+      "count": 264
+    },
+    {
+      "level": "Level 5",
+      "count": 432
+    },
+    {
+      "level": "Level 5.5",
+      "count": 118
+    },
+    {
+      "level": "Level 6",
+      "count": 149
+    },
+    {
+      "level": "Level 6.5",
+      "count": 8
+    },
+    {
+      "level": "Level 7",
+      "count": 5
+    }
+  ],
+  "qualifications": [
+    {
+      "serial_no": 1,
+      "slug": "2020-hyc-hssci-3770",
+      "code": "2020/HYC/HSSCI/3770",
+      "title": "Line Patrolling Man (Oil  Gas)",
+      "description": "The primary role of Line Patrolling Man (Oil &Gas) is patrolling the pipeline and other installations in the assigned area for ensuring security of hydrocarbon pipeline. The person is also responsible for safeguarding the area from theft, criminal acts, emergencies and other contingencies.",
+      "sector": "Hydrocarbon",
+      "level": "Level 3",
+      "max_notional_hours": 330,
+      "min_notional_hours": 330,
+      "version": "Version",
+      "originally_approved": "17 Nov 2022",
+      "valid_till": "16 Nov 2025",
+      "awarding_body": "Hydrocarbon Sector Skill Council (HSSCI)",
+      "certifying_bodies": "Hydrocarbon Sector Skill Council",
+      "proposed_occupation": "Pipeline Maintenance",
+      "progression_pathway": "Senior Line Patrolling Man",
+      "qualification_type": "General Qualification",
+      "adopted_qualification": null,
+      "training_delivery_hours": {
+        "Theory": "90",
+        "Practical": "150",
+        "EmployabilitySkills": "60",
+        "OJT_Mandatory": "30"
+      },
+      "source_url": "https://nqr.gov.in/qualifications-search",
+      "attribution": "Data: National Qualifications Register (NQR), NCVET, Ministry of Skill Development and Entrepreneurship, nqr.gov.in."
+    },
+    {
+      "serial_no": 2,
+      "slug": "2020-hyc-hssci-3769",
+      "code": "2020/HYC/HSSCI/3769",
+      "title": "Process Instrument Technician (Oil & Gas)",
+      "description": "The individual in this position is responsible for monitoring and operation of instruments and control equipment installed at oil and gas setup like gas processing plants, oil refineries, fertilizer plants, chemical process plants, gas/oil pipelines, compressor stations etc. The person monitors, adjusts and maintains processing units and equipment in field as well as in control room in calibration and installation in accordance with approved procedures.",
+      "sector": "Hydrocarbon",
+      "level": "Level 4",
+      "max_notional_hours": 480,
+      "min_notional_hours": 480,
+      "version": "Version",
+      "originally_approved": "29 Sep 2023",
+      "valid_till": "28 Sep 2026",
+      "awarding_body": "Hydrocarbon Sector Skill Council (HSSCI)",
+      "certifying_bodies": "Hydrocarbon Sector Skill Council",
+      "proposed_occupation": "Operations - Oil & Gas Pipeline, Calibration and Instrumentation, Refineries Operations",
+      "progression_pathway": "Vertical Progression - Level 4.5: Senior Process Instrumentation Technician,\nHorizontal Progression – Level 4: Refinery Production Technician (O&M)",
+      "qualification_type": "General Qualification",
+      "adopted_qualification": null,
+      "training_delivery_hours": {
+        "Theory": "105",
+        "Practical": "285",
+        "EmployabilitySkills": "30",
+        "OJT_Mandatory": "60"
+      },
+      "source_url": "https://nqr.gov.in/qualifications-search",
+      "attribution": "Data: National Qualifications Register (NQR), NCVET, Ministry of Skill Development and Entrepreneurship, nqr.gov.in."
+    },
+    {
+      "serial_no": 3,
+      "slug": "2020-hyc-hssci-3612",
+      "code": "2020/HYC/HSSCI/3612",
+      "title": "Excavator-Pipeline",
+      "description": "The individual in this job is responsible for manual excavation work involved in laying oil and gas pipeline and earth backfilling in accordance with safe working practices, plans and approvals. The individual will also check and identify hazard prone areas before starting excavation work for minimising the possible hazards to people and the surrounding environment due to excavation work.",
+      "sector": "Hydrocarbon",
+      "level": "Level 2",
+      "max_notional_hours": 240,
+      "min_notional_hours": 240,
+      "version": "Version",
+      "originally_approved": "17 Nov 2022",
+      "valid_till": "16 Nov 2025",
+      "awarding_body": "Hydrocarbon Sector Skill Council (HSSCI)",
+      "certifying_bodies": "Hydrocarbon Sector Skill Council",
+      "proposed_occupation": "Operations-Oil & Gas pipeline",
+      "progression_pathway": "Helper-Hydrocarbon Pipeline",
+      "qualification_type": "General Qualification",
+      "adopted_qualification": null,
+      "training_delivery_hours": {
+        "Theory": "60",
+        "Practical": "120",
+        "EmployabilitySkills": "30",
+        "OJT_Mandatory": "30"
+      },
+      "source_url": "https://nqr.gov.in/qualifications-search",
+      "attribution": "Data: National Qualifications Register (NQR), NCVET, Ministry of Skill Development and Entrepreneurship, nqr.gov.in."
+    },
+    {
+      "serial_no": 4,
+      "slug": "2020-hyc-hssci-3611",
+      "code": "2020/HYC/HSSCI/3611",
+      "title": "Fire Safety Technician (Oil & Gas)",
+      "description": "The main responsibility of the fire safety technician is to ensure adherence to fire safety procedures and conduct firefighting operations in oil and gas industry. He/she conducts inspection of the workplace to ensure safety from fire hazards. The individual is also responsible for maintenance of fire safety equipment and coordination with operation and maintenance team for organising safety awareness programs to ensure the safety of the workers and surrounding",
+      "sector": "Hydrocarbon",
+      "level": "Level 4",
+      "max_notional_hours": 450,
+      "min_notional_hours": 450,
+      "version": "Version",
+      "originally_approved": "17 Nov 2022",
+      "valid_till": "16 Nov 2025",
+      "awarding_body": "Hydrocarbon Sector Skill Council (HSSCI)",
+      "certifying_bodies": "Hydrocarbon Sector Skill Council",
+      "proposed_occupation": "Management of Health, Safety and Environment (HSE)",
+      "progression_pathway": "Senior Fire Safety Technician",
+      "qualification_type": "General Qualification",
+      "adopted_qualification": null,
+      "training_delivery_hours": {
+        "Theory": "120",
+        "Practical": "240",
+        "EmployabilitySkills": "60",
+        "OJT_Mandatory": "30"
+      },
+      "source_url": "https://nqr.gov.in/qualifications-search",
+      "attribution": "Data: National Qualifications Register (NQR), NCVET, Ministry of Skill Development and Entrepreneurship, nqr.gov.in."
+    },
+    {
+      "serial_no": 5,
+      "slug": "2020-oafm-mepsc-03792",
+      "code": "2020/OAFM/MEPSC/03792",
+      "title": "Hindi Typist",
+      "description": "The Hindi Typist, is responsible for formatting and typing various types of documents in Hindi with speed and accuracy. The individual types letters, reports, forms, correspondence, policies, tabular statements, or other documents from rough drafts, handwritten copies, dictated notes, or voice recordings using word processing software or typewriter. The individual also checks documents for errors in spelling, grammar, punctuation and format, and corrects identified errors. The main purpose of the qualification and the target learners is to get unemployed people into work and to upgrade the skills of people already in work.",
+      "sector": "Oﬃce Administration & Facility Management",
+      "level": "Level 4",
+      "max_notional_hours": 450,
+      "min_notional_hours": 390,
+      "version": "Version",
+      "originally_approved": "17 Nov 2022",
+      "valid_till": "17 Nov 2025",
+      "awarding_body": "Management & Entrepreneurship and Professional Skills Council (MEPSC)",
+      "certifying_bodies": "Management Entrepreneurship and Professional Skills Council (MEPSC)",
+      "proposed_occupation": "Office Support",
+      "progression_pathway": "Multi-functional Office Executive",
+      "qualification_type": "General Qualification",
+      "adopted_qualification": null,
+      "training_delivery_hours": {
+        "Theory": "150",
+        "Practical": "180",
+        "EmployabilitySkills": "60",
+        "OJT_Mandatory": "0"
+      },
+      "source_url": "https://nqr.gov.in/qualifications-search",
+      "attribution": "Data: National Qualifications Register (NQR), NCVET, Ministry of Skill Development and Entrepreneurship, nqr.gov.in."
+    },
+    {
+      "serial_no": 6,
+      "slug": "2020-ites-asap-03802",
+      "code": "2020/ITES/ASAP/03802",
+      "title": "Certificate Course in Coding Skills",
+      "description": "Individuals at this job are responsible for developing applications and platforms in any language in order to build a robust hack free system. They will be responsible for evaluating the technical performance of algorithmic models on the system on which it is being deployed. They will be responsible for developing, designing, building, testing and deploying programming solutions.",
+      "sector": "IT-ITeS",
+      "level": "Level 5",
+      "max_notional_hours": 270,
+      "min_notional_hours": 270,
+      "version": "Version",
+      "originally_approved": "25 Jun 2020",
+      "valid_till": "01 Mar 2026",
+      "awarding_body": "Additional Skill Acquisition Programme, Government of Kerala",
+      "certifying_bodies": "Additional Skill Acquisition Programme, Government of Kerala.",
+      "proposed_occupation": "Software Engineer /Project Engineer",
+      "progression_pathway": "VERTICAL PROGRESSION \nEngineer Trainee, Project Engineer,  Module Lead, Development Manager \n\nHORIZONTAL PROGRESSION \nTrainee Coder , Programming Research , Consultant/Entrepreneur",
+      "qualification_type": "Future Skills Qualification,General Qualification",
+      "adopted_qualification": null,
+      "training_delivery_hours": {
+        "Theory": "36",
+        "Practical": "204",
+        "EmployabilitySkills": "30",
+        "OJT_Mandatory": "0"
+      },
+      "source_url": "https://nqr.gov.in/qualifications-search",
+      "attribution": "Data: National Qualifications Register (NQR), NCVET, Ministry of Skill Development and Entrepreneurship, nqr.gov.in."
+    },
+    {
+      "serial_no": 7,
+      "slug": "2020-con-iesc-3881",
+      "code": "2020/CON/IESC/3881",
+      "title": "Transit and Self-Loading Mixer Operator",
+      "description": "Transit and Self-Loading Mixer operator drives and controls the mixer operations safely and as per\nschedule. He is responsible for loading the required quantity of aggregates, sand and cement as per\nthe mix design into the drum and discharge the concrete to the desired location at the site after\nmixing the batched aggregates.",
+      "sector": "Infrastructure",
+      "level": "Level 4",
+      "max_notional_hours": 390,
+      "min_notional_hours": 390,
+      "version": "Version",
+      "originally_approved": "17 Oct 2019",
+      "valid_till": "17 Oct 2022",
+      "awarding_body": "Infrastructure Equipment Sector Skill Council",
+      "certifying_bodies": "Infrastructure Equipment Sector Council",
+      "proposed_occupation": "Transit and Self-Loading Mixer Operator",
+      "progression_pathway": "Senior Transit and Self-Loading mixer operator",
+      "qualification_type": "General Qualification",
+      "adopted_qualification": null,
+      "training_delivery_hours": {
+        "Theory": "90",
+        "Practical": "150",
+        "EmployabilitySkills": "0",
+        "OJT_Mandatory": "150"
+      },
+      "source_url": "https://nqr.gov.in/qualifications-search",
+      "attribution": "Data: National Qualifications Register (NQR), NCVET, Ministry of Skill Development and Entrepreneurship, nqr.gov.in."
+    },
+    {
+      "serial_no": 8,
+      "slug": "2020-hyc-hssci-03997",
+      "code": "2020/HYC/HSSCI/03997",
+      "title": "SS (Stainless Steel) Tubing Technician",
+      "description": "The individual in this job is responsible for the installation and maintenance of stainless-steel tubes (SS tubes) at CNG filling stations, oil and gas facilities in accordance with approved procedures and guidelines.",
+      "sector": "Hydrocarbon",
+      "level": "Level 4",
+      "max_notional_hours": 480,
+      "min_notional_hours": 480,
+      "version": "Version",
+      "originally_approved": "17 Nov 2022",
+      "valid_till": "16 Nov 2026",
+      "awarding_body": "Hydrocarbon Sector Skill Council (HSSCI)",
+      "certifying_bodies": "Hydrocarbon Sector Skill Council",
+      "proposed_occupation": "Operations - Oil and Gas pipeline",
+      "progression_pathway": "Senior Technician SS (Stainless Steel) Tubing",
+      "qualification_type": "General Qualification",
+      "adopted_qualification": null,
+      "training_delivery_hours": {
+        "Theory": "120",
+        "Practical": "240",
+        "EmployabilitySkills": "60",
+        "OJT_Mandatory": "60"
+      },
+      "source_url": "https://nqr.gov.in/qualifications-search",
+      "attribution": "Data: National Qualifications Register (NQR), NCVET, Ministry of Skill Development and Entrepreneurship, nqr.gov.in."
+    },
+    {
+      "serial_no": 9,
+      "slug": "2021-hyc-hssci-04095",
+      "code": "2021/HYC/HSSCI/04095",
+      "title": "Gas Meter Reader",
+      "description": "Gas Meter Reader is responsible to capture gas consumption reading from gas meters installed in consumer’s premises for generation of gas consumption bill. The individual is also responsible for physical inspection of gas meter for any external damage, tampering and similar faults. The person is required to maintain complete record of each visit to consumer premises and their request or any operational queries. They act as the first level of support staff between consumer and gas distribution company.",
+      "sector": "Hydrocarbon",
+      "level": "Level 3",
+      "max_notional_hours": 330,
+      "min_notional_hours": 330,
+      "version": "Version",
+      "originally_approved": "17 Nov 2022",
+      "valid_till": "16 Nov 2025",
+      "awarding_body": "Hydrocarbon Sector Skill Council (HSSCI)",
+      "certifying_bodies": "Hydrocarbon Sector Skill Council",
+      "proposed_occupation": "Marketing Services",
+      "progression_pathway": "Gas Meter Reader – Supervisor",
+      "qualification_type": "General Qualification",
+      "adopted_qualification": null,
+      "training_delivery_hours": {
+        "Theory": "90",
+        "Practical": "150",
+        "EmployabilitySkills": "60",
+        "OJT_Mandatory": "30"
+      },
+      "source_url": "https://nqr.gov.in/qualifications-search",
+      "attribution": "Data: National Qualifications Register (NQR), NCVET, Ministry of Skill Development and Entrepreneurship, nqr.gov.in."
+    },
+    {
+      "serial_no": 10,
+      "slug": "2021-hyc-hssci-04096",
+      "code": "2021/HYC/HSSCI/04096",
+      "title": "Pipeline Maintenance Technician (Mechanical)",
+      "description": "The Pipeline Maintenance Technician (Mechanical) is responsible for installation, troubleshooting, repair, preventive maintenance and checking proper functioning of all types of mechanical equipment such as engines, electric motors, pumps, valves, pressure relief devices and related equipment typically associated with oil & gas operations facility and pipelines. The individual is also responsible to maintain records. The person plays a vital role in ensuring that plant and equipment used are in a safe condition and meets safety and technical standards.",
+      "sector": "Hydrocarbon",
+      "level": "Level 4",
+      "max_notional_hours": 660,
+      "min_notional_hours": 660,
+      "version": "Version",
+      "originally_approved": "17 Nov 2022",
+      "valid_till": "16 Nov 2025",
+      "awarding_body": "Hydrocarbon Sector Skill Council (HSSCI)",
+      "certifying_bodies": "Hydrocarbon Sector Skill Council",
+      "proposed_occupation": "Pipeline Maintenance",
+      "progression_pathway": "Senior Pipeline Maintenance Technician (Mechanical)",
+      "qualification_type": "General Qualification",
+      "adopted_qualification": null,
+      "training_delivery_hours": {
+        "Theory": "180",
+        "Practical": "390",
+        "EmployabilitySkills": "60",
+        "OJT_Mandatory": "30"
+      },
+      "source_url": "https://nqr.gov.in/qualifications-search",
+      "attribution": "Data: National Qualifications Register (NQR), NCVET, Ministry of Skill Development and Entrepreneurship, nqr.gov.in."
+    },
+    {
+      "serial_no": 11,
+      "slug": "2020-ites-itssc-04331",
+      "code": "2020/ITES/ITSSC/04331",
+      "title": "AI – Data Quality Analyst",
+      "description": "Individuals at this job are responsible for importing data (public / private, consumer / enterprise) from various internal and external sources. They are responsible for preprocessing the data to meet the desired quality standards or as desired for analysis. They need to have good communication skills to work with stakeholders across multiple teams such as data sciences, product development, etc.",
+      "sector": "IT-ITeS",
+      "level": "Level 5",
+      "max_notional_hours": 480,
+      "min_notional_hours": 480,
+      "version": "Version",
+      "originally_approved": "19 Dec 2018",
+      "valid_till": "22 Sep 2025",
+      "awarding_body": "IT-ITeS Sector Skills Council NASSCOM (SSC NASSCOM)",
+      "certifying_bodies": "IT-ITeS SSC NASSCOM",
+      "proposed_occupation": "Artificial Intelligence and Big Data Analytics",
+      "progression_pathway": "Senior Data Quality Analyst, Senior Business Intelligence Analyst, Senior Visualization Specialist",
+      "qualification_type": "Upskilling Qualification",
+      "adopted_qualification": null,
+      "training_delivery_hours": {
+        "Theory": "120",
+        "Practical": "210",
+        "EmployabilitySkills": "60",
+        "OJT_Mandatory": "90"
+      },
+      "source_url": "https://nqr.gov.in/qualifications-search",
+      "attribution": "Data: National Qualifications Register (NQR), NCVET, Ministry of Skill Development and Entrepreneurship, nqr.gov.in."
+    },
+    {
+      "serial_no": 12,
+      "slug": "2021-aut-asdc-04333",
+      "code": "2021/AUT/ASDC/04333",
+      "title": "Automotive Assembly Assistant",
+      "description": "The individual in this role supports the Automotive Assembly Operator during preparation for assembly work such as bringing auto components and tools, assembling activities such as equipment setup, holding tools etc. and post-assembly activities such as cleaning and maintenance of equipment and work area.",
+      "sector": "Automotive",
+      "level": "Level 2",
+      "max_notional_hours": 256,
+      "min_notional_hours": 256,
+      "version": "Version",
+      "originally_approved": "29 Jul 2021",
+      "valid_till": "29 Jul 2026",
+      "awarding_body": "Automotive Skills Development Council (ASDC)",
+      "certifying_bodies": "Automotive Skills Development Council",
+      "proposed_occupation": "Assembly Operation",
+      "progression_pathway": "Automotive Assembly Operator, Automotive Assembly Technician, Assembly Lead Technician, Assembly Master Technician",
+      "qualification_type": "General Qualification",
+      "adopted_qualification": null,
+      "training_delivery_hours": {
+        "Theory": "100",
+        "Practical": "156",
+        "EmployabilitySkills": "0",
+        "OJT_Mandatory": "0"
+      },
+      "source_url": "https://nqr.gov.in/qualifications-search",
+      "attribution": "Data: National Qualifications Register (NQR), NCVET, Ministry of Skill Development and Entrepreneurship, nqr.gov.in."
+    }
+  ]
+}
