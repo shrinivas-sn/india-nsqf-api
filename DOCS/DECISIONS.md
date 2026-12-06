@@ -12,3 +12,25 @@
 - `npm` registry (`nsqf` and `nsqf india`): `0` matching NSQF packages (`total: 0` for `nsqf`).
 - `PyPI` (`nsqf`, `nqr`): both HTTP `404`.
 - GitHub search (`nsqf api`, `national qualification register`): `0` matching public APIs.
+
+## D-DESIGN — Endpoints, Storage & Portal (2026-12-06 — Awaiting Owner Input 6)
+
+- **Approval state:** Pending owner design approval (`IDEA-LOG.md` remains `project-created` until Owner Input 6 approves).
+
+### Endpoints (`/v1`, CORS `*`, envelope `{ status, count, meta, data }`)
+
+| Method & Path | Params | Behavior |
+|---|---|---|
+| `GET /health` | — | Health check |
+| `GET /v1/qualifications` | `q`, `sector`, `level`, `awarding_body`, `status` (`active` / `expired` / `all`), `limit` (default `20`, max `100`), `offset` | Filter & search NCVET NSQF qualifications (`400` on invalid `level` or `limit > 100`) |
+| `GET /v1/qualifications/by-code` | `code` (required, e.g. `2020/HYC/HSSCI/3770`) | Exact qualification lookup without `/` path-encoding ambiguity (`400` missing, `404` unknown) |
+| `GET /v1/qualifications/:slug` | `:slug` (URL-safe kebab slug e.g. `2020-hyc-hssci-3770`) | Lookup by normalised slug (`404` if not found) |
+| `GET /v1/sectors` | — | Distinct sectors with qualification counts |
+| `GET /v1/levels` | — | NSQF levels with qualification counts |
+| `GET /v1/meta` | — | Dataset summary, row counts, and latest export timestamp |
+
+### Storage Choice (`D5`)
+- **Committed JSON (`data/qualifications.json`, measured `3.72 MB` across `2,814` rows; `<< 50 MB` limit per D5; no database).**
+- Every record carries `source_url` and `attribution`: `"Data: National Qualifications Register (NQR), NCVET, Ministry of Skill Development and Entrepreneurship, nqr.gov.in."`
+- Portal pages per `CONVENTIONS.md`: `/`, `/docs`, `/playground`, `/guides`, `/status`, `/about`.
+- **Owner sign-off:** _Pending owner approval (`Owner input 6`)._
