@@ -1,5 +1,6 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
+import identity from '../content/identity.json';
 import { ATTRIBUTION, NAV_LINKS, SITE_NAME, SITE_TAGLINE } from '../content/site';
 
 export default function Layout({ children }) {
@@ -45,6 +46,13 @@ export default function Layout({ children }) {
           <div>
             <p className="footer-nav-heading">{SITE_NAME}</p>
             <p>{ATTRIBUTION}</p>
+            <p>
+              Built by{' '}
+              <a href={identity.person.url} target="_blank" rel="noopener noreferrer">
+                {identity.person.name}
+              </a>{' '}
+              · <NavLink to="/about#contact">About &amp; Contact</NavLink>
+            </p>
             <p className="mono">
               Keyless REST · CORS * · 100 req / 15 min / IP ·{' '}
               <a href="/openapi.json">openapi.json</a> · <a href="/llms.txt">llms.txt</a>

@@ -1,8 +1,12 @@
-import { writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { COUNTS } from '../src/generated/counts.js';
 import { API_ENDPOINTS } from '../src/content/apiReference.js';
 import { ATTRIBUTION, SITE_NAME } from '../src/content/site.js';
+
+const CONTENT_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'content');
+const IDENTITY = JSON.parse(readFileSync(join(CONTENT_DIR, 'identity.json'), 'utf8'));
 
 export function buildLlmsTxt(siteUrl) {
   const lines = [
@@ -20,6 +24,11 @@ export function buildLlmsTxt(siteUrl) {
     `- OpenAPI 3.1: ${siteUrl}/openapi.json`,
     `- Full Agent Reference: ${siteUrl}/llms-full.txt`,
     `- Sitemap: ${siteUrl}/sitemap.xml`,
+    '',
+    '## About',
+    `- About and contact: ${siteUrl}/about`,
+    `- Maintainer: ${IDENTITY.person.name} (${IDENTITY.person.url})`,
+    `- Source code: ${IDENTITY.project.repo}`,
     '',
   ];
   return lines.join('\n');
@@ -77,6 +86,11 @@ export function buildOpenApiSpec(siteUrl) {
       title: SITE_NAME,
       version: '1.0.0',
       description: 'Keyless REST API indexing NCVET NSQF qualifications, sectors, levels, and notional hours.',
+      contact: {
+        name: IDENTITY.person.name,
+        url: `${siteUrl}/about#contact`,
+        email: IDENTITY.contact.primaryEmail,
+      },
     },
     servers: [{ url: siteUrl }],
     paths,

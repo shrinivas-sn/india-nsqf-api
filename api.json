@@ -2,7 +2,7 @@
   "manifest_version": 1,
   "slug": "india-nsqf",
   "name": "India National Qualifications Register (NSQF) API",
-  "one_liner": "Free, keyless REST API over ~2,813 NCVET National Skills Qualifications Framework (NSQF) qualifications from nqr.gov.in.",
+  "one_liner": "Free, keyless REST API over about 2,800 NCVET National Skills Qualifications Framework (NSQF) qualifications from nqr.gov.in.",
   "category": "Government",
   "repo": "https://github.com/shrinivas-sn/india-nsqf-api",
   "source": {
@@ -15,14 +15,85 @@
     "Skill India Digital course enrollment",
     "Real-time batch schedules"
   ],
-  "stack": null,
-  "deploy": {
-    "portal_url": null,
-    "api_base_url": null,
-    "health_path": "/health",
-    "warmup_path": null
+  "stack": {
+    "runtime": "node22",
+    "backend": "express5",
+    "frontend": "react18-vite5",
+    "storage": "committed-json"
   },
-  "routes": [],
+  "deploy": {
+    "portal_url": "https://india-nsqf-api.vercel.app",
+    "api_base_url": "https://india-nsqf-api.vercel.app",
+    "health_path": "/health",
+    "warmup_path": "/v1/meta"
+  },
+  "routes": [
+    {
+      "path": "/",
+      "base": "portal",
+      "kind": "page"
+    },
+    {
+      "path": "/docs",
+      "base": "portal",
+      "kind": "page"
+    },
+    {
+      "path": "/playground",
+      "base": "portal",
+      "kind": "page"
+    },
+    {
+      "path": "/guides",
+      "base": "portal",
+      "kind": "page"
+    },
+    {
+      "path": "/status",
+      "base": "portal",
+      "kind": "page"
+    },
+    {
+      "path": "/about",
+      "base": "portal",
+      "kind": "page"
+    },
+    {
+      "path": "/v1/qualifications?sector=Hydrocarbon&level=3&limit=10",
+      "base": "api",
+      "kind": "api"
+    },
+    {
+      "path": "/v1/qualifications/by-code?code=2020/HYC/HSSCI/3770",
+      "base": "api",
+      "kind": "api"
+    },
+    {
+      "path": "/v1/qualifications/2020-hyc-hssci-3770",
+      "base": "api",
+      "kind": "api"
+    },
+    {
+      "path": "/v1/sectors",
+      "base": "api",
+      "kind": "api"
+    },
+    {
+      "path": "/v1/levels",
+      "base": "api",
+      "kind": "api"
+    },
+    {
+      "path": "/v1/meta",
+      "base": "api",
+      "kind": "api"
+    },
+    {
+      "path": "/health",
+      "base": "api",
+      "kind": "api"
+    }
+  ],
   "submission": {
     "terms": [],
     "targets": []

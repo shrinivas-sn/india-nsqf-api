@@ -10,6 +10,14 @@ import { resolveSiteUrl } from './site-url.mjs';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const DIST = join(ROOT, 'frontend', 'dist');
 const SSR_DIR = join(ROOT, 'frontend', 'dist-ssr');
+const IDENTITY = JSON.parse(readFileSync(join(ROOT, 'frontend', 'src', 'content', 'identity.json'), 'utf8'));
+const PERSON_REF = {
+  '@type': 'Person',
+  '@id': IDENTITY.person.id,
+  name: IDENTITY.person.name,
+  url: IDENTITY.person.url,
+  sameAs: IDENTITY.person.sameAs,
+};
 
 function escapeHtml(text) {
   return String(text)
@@ -28,7 +36,8 @@ function buildJsonLd(siteUrl, route, meta) {
       description: meta.guide.summary,
       datePublished: meta.guide.date,
       image: `${siteUrl}/og-image.png`,
-      author: { '@type': 'Organization', name: SITE_NAME },
+      author: PERSON_REF,
+      publisher: { '@type': 'Organization', name: SITE_NAME },
       url: `${siteUrl}${route}`,
     };
   }
@@ -39,7 +48,8 @@ function buildJsonLd(siteUrl, route, meta) {
     description: meta.description,
     url: `${siteUrl}${route}`,
     documentation: `${siteUrl}/docs`,
-    provider: { '@type': 'Organization', name: SITE_NAME },
+    creator: PERSON_REF,
+    provider: PERSON_REF,
   };
 }
 
