@@ -37,10 +37,12 @@ export function buildOpenApiSpec(siteUrl) {
   for (const ep of API_ENDPOINTS) {
     const openapiPath = ep.path.replace(/:([a-zA-Z0-9_]+)/g, '{$1}');
     const isV1 = openapiPath.startsWith('/v1');
+    const hasParams = Boolean(ep.parameters?.length);
+    const hasLookup = ep.path.includes(':') || ep.path.includes('by-code');
     paths[openapiPath] = {
       get: {
         summary: ep.summary,
-        ...(ep.parameters?.length ? { parameters: ep.parameters } : {}),
+        ...(hasParams ? { parameters: ep.parameters } : {}),
         responses: {
           200: {
             description: 'Successful JSON envelope `{ success: true, data, meta }`',
@@ -57,8 +59,8 @@ export function buildOpenApiSpec(siteUrl) {
               },
             },
           },
-          400: { description: 'Validation error (`INVALID_PARAM`)' },
-          404: { description: 'Qualification or route not found' },
+          ...(hasParams ? { 400: { description: 'Validation error (`INVALID_PARAM`)' } } : {}),
+          ...(hasLookup ? { 404: { description: 'Qualification not found (`NOT_FOUND`)' } } : {}),
           ...(isV1 ? { 429: { description: 'Rate limit exceeded (`RATE_LIMITED`: 100 req / 15 min / IP)' } } : {}),
         },
       },

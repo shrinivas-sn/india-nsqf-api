@@ -185,7 +185,17 @@ function createApp(options = {}) {
         error: { code: 'INVALID_PARAM', message: 'Malformed URL parameter encoding.' },
       });
     }
-    if (!options.quiet) console.error(err);
+    if (!options.quiet) {
+      console.error(
+        JSON.stringify({
+          level: 'error',
+          code: 'INTERNAL_ERROR',
+          method: req.method,
+          path: req.path,
+          message: err?.message,
+        }),
+      );
+    }
     return res.status(500).json({
       success: false,
       error: { code: 'INTERNAL_ERROR', message: 'An unexpected internal server error occurred.' },

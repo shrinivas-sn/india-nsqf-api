@@ -120,18 +120,24 @@ function createNsqfService({ dataDir = DEFAULT_DATA_DIR, nowMs = () => Date.now(
   const bySlug = new Map();
   const byCode = new Map();
 
+function normFold(text) {
+  return String(text || '').normalize('NFKC').toLowerCase();
+}
+
   const indexed = qualifications.map((item) => {
-    const slugLow = String(item.slug || '').toLowerCase();
-    const codeLow = String(item.code || '').toLowerCase();
+    const slugLow = normFold(item.slug);
+    const codeLow = normFold(item.code);
     bySlug.set(slugLow, item);
     if (codeLow) byCode.set(codeLow, item);
     return {
       raw: item,
-      sectorLow: String(item.sector || '').toLowerCase(),
-      levelLow: String(item.level || '').toLowerCase(),
-      bodyLow: String(item.awarding_body || '').toLowerCase(),
+      sectorLow: normFold(item.sector),
+      levelLow: normFold(item.level),
+      bodyLow: normFold(item.awarding_body),
       validTillMs: parseNqrDateMs(item.valid_till),
-      searchHay: `${item.code || ''} ${item.title || ''} ${item.description || ''} ${item.sector || ''} ${item.awarding_body || ''} ${item.proposed_occupation || ''}`.toLowerCase(),
+      searchHay: normFold(
+        `${item.code || ''} ${item.title || ''} ${item.description || ''} ${item.sector || ''} ${item.awarding_body || ''} ${item.proposed_occupation || ''}`,
+      ),
     };
   });
 
@@ -145,9 +151,9 @@ function createNsqfService({ dataDir = DEFAULT_DATA_DIR, nowMs = () => Date.now(
     const limit = parseIntRange(query.limit, 'limit', 20, 1, 100);
     const offset = parseIntRange(query.offset, 'offset', 0, 0, 20000);
 
-    const qLow = q ? q.toLowerCase() : null;
-    const sLow = sector ? sector.toLowerCase() : null;
-    const bLow = awardingBody ? awardingBody.toLowerCase() : null;
+    const qLow = q ? normFold(q) : null;
+    const sLow = sector ? normFold(sector) : null;
+    const bLow = awardingBody ? normFold(awardingBody) : null;
     const refNow = nowMs();
 
     const matched = [];

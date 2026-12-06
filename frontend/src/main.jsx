@@ -6,10 +6,20 @@ import { DEFAULT_SITE_URL } from './content/site';
 import { OriginProvider } from './lib/site';
 import './styles.css';
 
+function initialOrigin() {
+  try {
+    const href = document.querySelector('link[rel="canonical"]')?.getAttribute('href');
+    if (href) return new URL(href).origin;
+  } catch {
+    // Fallback to default site URL.
+  }
+  return DEFAULT_SITE_URL;
+}
+
 const rootEl = document.getElementById('root');
 const tree = (
   <React.StrictMode>
-    <OriginProvider value={DEFAULT_SITE_URL}>
+    <OriginProvider value={initialOrigin()}>
       <BrowserRouter>
         <AppContent />
       </BrowserRouter>

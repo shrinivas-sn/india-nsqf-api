@@ -62,6 +62,10 @@ test('filtering, sectors, levels, active/expired status, and CORS *', async () =
     assert.equal(active.status, 200);
     assert.equal(active.body.data.length, 5);
 
+    const officeLigature = await getJson(url, '/v1/qualifications?sector=Office&limit=5');
+    assert.equal(officeLigature.status, 200);
+    assert.ok(officeLigature.body.meta.total_matched >= 50);
+
     const sectors = await getJson(url, '/v1/sectors');
     assert.equal(sectors.status, 200);
     assert.equal(sectors.body.data.length, 45);

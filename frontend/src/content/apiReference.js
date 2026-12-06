@@ -7,9 +7,9 @@ export const API_ENDPOINTS = [
     example: '/v1/qualifications?sector=Hydrocarbon&level=3&limit=10',
     parameters: [
       { name: 'q', in: 'query', required: false, schema: { type: 'string', maxLength: 120 } },
-      { name: 'sector', in: 'query', required: false, schema: { type: 'string' } },
-      { name: 'level', in: 'query', required: false, schema: { type: 'string' } },
-      { name: 'awarding_body', in: 'query', required: false, schema: { type: 'string' } },
+      { name: 'sector', in: 'query', required: false, schema: { type: 'string', maxLength: 120 } },
+      { name: 'level', in: 'query', required: false, schema: { type: 'string', maxLength: 32 } },
+      { name: 'awarding_body', in: 'query', required: false, schema: { type: 'string', maxLength: 120 } },
       { name: 'status', in: 'query', required: false, schema: { type: 'string', enum: ['active', 'expired', 'all'] } },
       { name: 'limit', in: 'query', required: false, schema: { type: 'integer', minimum: 1, maximum: 100, default: 20 } },
       { name: 'offset', in: 'query', required: false, schema: { type: 'integer', minimum: 0, maximum: 20000, default: 0 } },
@@ -21,7 +21,7 @@ export const API_ENDPOINTS = [
     summary: 'Exact lookup by slash-delimited qualification code.',
     query: 'code (required, e.g. 2020/HYC/HSSCI/3770)',
     example: '/v1/qualifications/by-code?code=2020/HYC/HSSCI/3770',
-    parameters: [{ name: 'code', in: 'query', required: true, schema: { type: 'string' } }],
+    parameters: [{ name: 'code', in: 'query', required: true, schema: { type: 'string', maxLength: 120 } }],
   },
   {
     method: 'GET',
