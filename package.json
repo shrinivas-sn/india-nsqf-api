@@ -1,0 +1,10 @@
+{
+  "name": "india-nsqf-api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Free, keyless REST API for India's NCVET National Qualifications Register (NSQF)",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
+}
