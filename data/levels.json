@@ -1,0 +1,50 @@
+[
+  {
+    "level": "Level 1",
+    "count": 14
+  },
+  {
+    "level": "Level 2",
+    "count": 180
+  },
+  {
+    "level": "Level 2.5",
+    "count": 117
+  },
+  {
+    "level": "Level 3",
+    "count": 557
+  },
+  {
+    "level": "Level 3.5",
+    "count": 126
+  },
+  {
+    "level": "Level 4",
+    "count": 844
+  },
+  {
+    "level": "Level 4.5",
+    "count": 264
+  },
+  {
+    "level": "Level 5",
+    "count": 432
+  },
+  {
+    "level": "Level 5.5",
+    "count": 118
+  },
+  {
+    "level": "Level 6",
+    "count": 149
+  },
+  {
+    "level": "Level 6.5",
+    "count": 8
+  },
+  {
+    "level": "Level 7",
+    "count": 5
+  }
+]

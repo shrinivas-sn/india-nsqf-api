@@ -1,0 +1,11 @@
+{
+  "source": "National Council for Vocational Education and Training (NCVET) — National Qualifications Register",
+  "attribution": "Data: National Qualifications Register (NQR), NCVET, Ministry of Skill Development and Entrepreneurship, nqr.gov.in.",
+  "source_url": "https://nqr.gov.in/qualifications-search",
+  "fetched_at": "2026-12-06T04:30:01.870Z",
+  "counts": {
+    "qualifications": 2814,
+    "sectors": 45,
+    "levels": 12
+  }
+}
