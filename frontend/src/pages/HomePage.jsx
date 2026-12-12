@@ -52,7 +52,7 @@ export default function HomePage() {
   return (
     <div className="page-stack">
       <section className="card">
-        <h1>India NSQF Qualifications Register API</h1>
+        <h1>NSQF Qualifications and Levels API (NCVET)</h1>
         <p className="hero-lead">
           Keyless JSON REST API serving {snapshot.meta.counts.qualifications.toLocaleString('en-IN')} NCVET National Skills Qualifications Framework records across {snapshot.meta.counts.sectors} sectors and {snapshot.meta.counts.levels} competency levels.
         </p>
