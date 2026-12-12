@@ -51,7 +51,7 @@ export function metaForPath(pathname) {
     const guide = GUIDES.find((g) => g.id === slug);
     if (guide) {
       return {
-        title: `${guide.shortTitle} | India NSQF API`,
+        title: guide.seoTitle || `${guide.shortTitle} | India NSQF API`,
         description: guide.summary,
         guide,
       };

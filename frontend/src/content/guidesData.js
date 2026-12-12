@@ -1,3 +1,8 @@
+import { COUNTS } from '../generated/counts.js';
+import snapshot from '../generated/snapshot.json' with { type: 'json' };
+
+const levelSummary = snapshot.levels.map((l) => `${l.level}: ${l.count}`).join(', ');
+
 export const GUIDES = [
   {
     id: 'lookup-qualification-codes-and-slugs',
@@ -96,6 +101,43 @@ export const GUIDES = [
           'An unknown value returns HTTP 404 with the valid values in the error.',
         ],
         code: 'curl -s "https://india-nsqf-api.vercel.app/v1/qualifications?status=active&level=4.5&limit=10"',
+      },
+    ],
+  },
+  {
+    id: 'nsqf-levels-explained',
+    shortTitle: 'NSQF Levels Explained',
+    title: 'NSQF Levels Explained, With Counts From the Register',
+    seoTitle: 'NSQF Levels Explained: Full Form, Meaning, Level Counts',
+    date: '2026-12-12',
+    readTime: '4 min read',
+    summary: `National Skills Qualifications Framework (NSQF) full form, NCVET level descriptors, and live qualification counts across all ${COUNTS.levels} NQR levels.`,
+    sections: [
+      {
+        heading: 'NSQF full form and what the framework measures',
+        paragraphs: [
+          'NSQF stands for the National Skills Qualifications Framework, regulated by the National Council for Vocational Education and Training (NCVET, https://www.ncvet.gov.in/, checked 12/12/2026) and aligned with the National Credit Framework (NCrF) under NEP 2020.',
+          'Under NCVET\'s revised framework (spanning core Levels 1 to 8 with intermediate half-levels such as 2.5 to 6.5), each level benchmarks a qualification across four dimensions: theoretical/professional knowledge, practical skills, employment readiness and entrepreneurship, and autonomy or responsibility—from introductory foundational roles at Level 1–1.5, operational roles at Level 2–4, up to advanced diploma and degree-aligned pathways at Level 5–7.',
+        ],
+      },
+      {
+        heading: 'Counts across all levels in the National Qualifications Register',
+        paragraphs: [
+          `Across the ${COUNTS.qualifications} qualifications indexed from nqr.gov.in (${COUNTS.sectors} sectors), GET /v1/levels reports ${COUNTS.levels} active register levels (Level 1 through Level 7, including half-levels): ${levelSummary}.`,
+          'Each count updates at build time from data/levels.json and can be fetched live via GET /v1/levels or filtered with GET /v1/qualifications?level=<n> (passing either level=4.5 or level=Level%204.5).',
+        ],
+        code: 'curl -s "https://india-nsqf-api.vercel.app/v1/levels"',
+        responseSnippet: {
+          success: true,
+          data: snapshot.levels.slice(0, 6),
+        },
+      },
+      {
+        heading: 'Querying qualifications at a specific level',
+        paragraphs: [
+          'Combine level with status=active so applications display only currently valid NQR courses rather than expired qualifications.',
+        ],
+        code: 'curl -s "https://india-nsqf-api.vercel.app/v1/qualifications?level=4&status=active&limit=10"',
       },
     ],
   },
