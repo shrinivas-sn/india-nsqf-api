@@ -5,7 +5,22 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const os = require("node:os");
-const { isUnchanged, buildDatasets, assertCountWithinDropLimit } = require("../ingest/run.js");
+const { EventEmitter } = require("node:events");
+const { isUnchanged, buildDatasets, assertCountWithinDropLimit, fetchSummaryXlsx } = require("../ingest/run.js");
+
+function makeFakeTransport(handler) {
+  return (url, options, onRes) => {
+    const req = new EventEmitter();
+    req.write = () => {};
+    req.destroy = (err) => {
+      if (err) queueMicrotask(() => req.emit("error", err));
+    };
+    req.end = () => {
+      queueMicrotask(() => handler(url, options, req, onRes));
+    };
+    return req;
+  };
+}
 
 const FIXTURES_DIR = path.join(__dirname, "fixtures");
 
@@ -53,5 +68,55 @@ describe("india-nsqf ingest pipeline", () => {
     } finally {
       fs.rmSync(dir, { recursive: true, force: true });
     }
+  });
+
+  it("ingest retries a socket timeout then succeeds", async () => {
+    const sleeps = [];
+    const seenTimeouts = [];
+    let searchCalls = 0;
+    const expected = Buffer.from("xlsx-third-attempt");
+    const transport = makeFakeTransport((url, options, req, onRes) => {
+      seenTimeouts.push(options.timeout);
+      if (url.includes("qualifications-search")) {
+        searchCalls += 1;
+        if (searchCalls <= 2) {
+          req.emit("timeout");
+          return;
+        }
+        const res = new EventEmitter();
+        res.statusCode = 200;
+        res.headers = { "set-cookie": ["laravel_session=abc; Path=/"] };
+        onRes(res);
+        res.emit("data", Buffer.from('<meta name="csrf-token" content="tok123"><input name="qualificationids" value="1,2">'));
+        res.emit("end");
+        return;
+      }
+      const res = new EventEmitter();
+      res.statusCode = 200;
+      res.headers = {};
+      onRes(res);
+      res.emit("data", expected);
+      res.emit("end");
+    });
+
+    const result = await fetchSummaryXlsx({
+      transport,
+      sleep: async (ms) => sleeps.push(ms),
+    });
+    assert.deepEqual(result, expected);
+    assert.deepEqual(sleeps, [15000, 45000]);
+    assert.ok(seenTimeouts.every((t) => t === 90000));
+  });
+
+  it("ingest fails loudly after 3 timeouts", async () => {
+    const sleeps = [];
+    const transport = makeFakeTransport((_url, _options, req) => {
+      req.emit("timeout");
+    });
+    await assert.rejects(
+      () => fetchSummaryXlsx({ transport, sleep: async (ms) => sleeps.push(ms) }),
+      (err) => err instanceof Error && err.message.startsWith("Timeout requesting ")
+    );
+    assert.deepEqual(sleeps, [15000, 45000]);
   });
 });

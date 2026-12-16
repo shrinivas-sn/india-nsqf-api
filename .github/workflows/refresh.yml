@@ -3,6 +3,7 @@ name: Refresh NSQF Qualifications Data
 on:
   schedule:
     - cron: '23 4 * * 2'
+    - cron: '23 4 * * 3'
   workflow_dispatch:
 
 concurrency:
@@ -18,13 +19,27 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Skip if data/ refreshed within 24 hours
+        run: |
+          last=$(git log -1 --format=%ct -- data/)
+          now=$(date +%s)
+          if [ -n "$last" ] && [ $((now - last)) -lt 86400 ]; then
+            echo "::notice::already refreshed, skipping"
+            echo "SKIP_INGEST=1" >> "$GITHUB_ENV"
+          fi
       - uses: actions/setup-node@v7
         with:
           node-version: '22'
       - run: npm ci --no-audit --no-fund
+        if: env.SKIP_INGEST != '1'
       - run: node ingest/run.js
+        if: env.SKIP_INGEST != '1'
       - run: npm test
+        if: env.SKIP_INGEST != '1'
       - name: Commit data changes if any
+        if: env.SKIP_INGEST != '1'
         run: |
           if [ -n "$(git status --porcelain data/)" ]; then
             git config user.name "github-actions[bot]"

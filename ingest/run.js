@@ -11,9 +11,20 @@ const DATA_DIR = path.join(__dirname, "..", "data");
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-function httpRequest(url, options, body = null) {
+const RETRYABLE_CODES = new Set(["ECONNRESET", "ETIMEDOUT", "ENOTFOUND"]);
+const RETRYABLE_STATUSES = new Set([419, 429, 500, 502, 503, 504]);
+
+function isRetryableError(err) {
+  if (!err) return false;
+  if (typeof err.status === "number" && RETRYABLE_STATUSES.has(err.status)) return true;
+  if (err.code && RETRYABLE_CODES.has(err.code)) return true;
+  if (typeof err.message === "string" && err.message.startsWith("Timeout requesting ")) return true;
+  return false;
+}
+
+function httpRequest(url, options, body = null, transport = https.request) {
   return new Promise((resolve, reject) => {
-    const req = https.request(url, { family: 4, timeout: 45000, ...options }, (res) => {
+    const req = transport(url, { family: 4, timeout: 90000, ...options }, (res) => {
       const chunks = [];
       res.on("data", (c) => chunks.push(c));
       res.on("end", () => resolve({ status: res.statusCode, headers: res.headers, body: Buffer.concat(chunks) }));
@@ -25,15 +36,29 @@ function httpRequest(url, options, body = null) {
   });
 }
 
-async function fetchSummaryXlsx(retries = 3, gapMs = 15000) {
+async function fetchSummaryXlsx(opts = {}) {
+  const {
+    retries = 3,
+    waits = [15000, 45000],
+    sleep: sleepFn = sleep,
+    transport = https.request,
+  } = typeof opts === "number" ? { retries: opts } : opts;
+
   for (let attempt = 1; attempt <= retries; attempt += 1) {
     try {
-      const pageRes = await httpRequest(SEARCH_URL, {
-        method: "GET",
-        headers: { "User-Agent": "india-nsqf-api/0.1" },
-      });
+      const pageRes = await httpRequest(
+        SEARCH_URL,
+        {
+          method: "GET",
+          headers: { "User-Agent": "india-nsqf-api/0.1" },
+        },
+        null,
+        transport
+      );
       if (pageRes.status < 200 || pageRes.status >= 300) {
-        throw new Error(`HTTP ${pageRes.status} loading NQR search page`);
+        const err = new Error(`HTTP ${pageRes.status} loading NQR search page`);
+        err.status = pageRes.status;
+        throw err;
       }
       const html = pageRes.body.toString("utf8");
       const tokenMatch =
@@ -62,16 +87,18 @@ async function fetchSummaryXlsx(retries = 3, gapMs = 15000) {
             Referer: SEARCH_URL,
           },
         },
-        formBody
+        formBody,
+        transport
       );
       if (dlRes.status >= 200 && dlRes.status < 300) return dlRes.body;
-      if (attempt === retries || ![419, 429, 500, 502, 503, 504].includes(dlRes.status)) {
-        throw new Error(`HTTP ${dlRes.status} downloading NQR summary`);
-      }
+      const err = new Error(`HTTP ${dlRes.status} downloading NQR summary`);
+      err.status = dlRes.status;
+      throw err;
     } catch (err) {
-      if (attempt === retries) throw err;
+      if (attempt === retries || !isRetryableError(err)) throw err;
     }
-    await sleep(gapMs);
+    const waitMs = waits[attempt - 1] ?? waits[waits.length - 1];
+    await sleepFn(waitMs);
   }
 }
 
@@ -160,4 +187,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { run, isUnchanged, buildDatasets, assertCountWithinDropLimit };
+module.exports = { run, isUnchanged, buildDatasets, assertCountWithinDropLimit, fetchSummaryXlsx, httpRequest, isRetryableError };
