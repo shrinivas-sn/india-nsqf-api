@@ -36,6 +36,13 @@ function httpRequest(url, options, body = null, transport = https.request) {
   });
 }
 
+const OUTAGE_GRACE_MS = 30 * 24 * 60 * 60 * 1000;
+
+/** An unreachable NQR is not our failure while the published data is still recent. */
+function isToleratedOutage(err, fetchedAt, now = Date.now()) {
+  return isRetryableError(err) && now - Date.parse(fetchedAt) < OUTAGE_GRACE_MS;
+}
+
 async function fetchSummaryXlsx(opts = {}) {
   const {
     retries = 3,
@@ -183,8 +190,14 @@ async function run({ outDir = DATA_DIR } = {}) {
 if (require.main === module) {
   run().catch((err) => {
     console.error(err);
+    const metaPath = path.join(DATA_DIR, "meta.json");
+    const fetchedAt = fs.existsSync(metaPath) ? JSON.parse(fs.readFileSync(metaPath, "utf8")).fetched_at : undefined;
+    if (isToleratedOutage(err, fetchedAt)) {
+      console.log(`::warning::NQR unreachable; keeping data from ${fetchedAt}`);
+      return;
+    }
     process.exit(1);
   });
 }
 
-module.exports = { run, isUnchanged, buildDatasets, assertCountWithinDropLimit, fetchSummaryXlsx, httpRequest, isRetryableError };
+module.exports = { run, isUnchanged, buildDatasets, assertCountWithinDropLimit, fetchSummaryXlsx, httpRequest, isRetryableError, isToleratedOutage };

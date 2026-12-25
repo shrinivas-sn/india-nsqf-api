@@ -6,7 +6,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const os = require("node:os");
 const { EventEmitter } = require("node:events");
-const { isUnchanged, buildDatasets, assertCountWithinDropLimit, fetchSummaryXlsx } = require("../ingest/run.js");
+const { isUnchanged, buildDatasets, assertCountWithinDropLimit, fetchSummaryXlsx, isToleratedOutage } = require("../ingest/run.js");
 
 function makeFakeTransport(handler) {
   return (url, options, onRes) => {
@@ -118,5 +118,23 @@ describe("india-nsqf ingest pipeline", () => {
       (err) => err instanceof Error && err.message.startsWith("Timeout requesting ")
     );
     assert.deepEqual(sleeps, [15000, 45000]);
+  });
+});
+
+describe("source outage tolerance", () => {
+  const now = Date.parse("2026-12-25T00:00:00Z");
+  const down = new Error("Timeout requesting https://nqr.gov.in/qualifications-search");
+
+  it("tolerates an unreachable source while the data is under 30 days old", () => {
+    assert.equal(isToleratedOutage(down, "2026-12-06T17:34:59.059Z", now), true);
+  });
+
+  it("fails once the data is 30 days old or has no date", () => {
+    assert.equal(isToleratedOutage(down, "2026-11-25T00:00:00Z", now), false);
+    assert.equal(isToleratedOutage(down, undefined, now), false);
+  });
+
+  it("never tolerates a fault that is not the source being unreachable", () => {
+    assert.equal(isToleratedOutage(new Error("qualifications count drop > 10%"), "2026-12-24T00:00:00Z", now), false);
   });
 });
